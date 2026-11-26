@@ -1,11 +1,11 @@
 // Closing and reopening Vivaldi. Preferences may only be edited while Vivaldi is closed,
 // because Vivaldi rewrites the file from memory when it exits.
 
-import { spawn, spawnSync } from "node:child_process";
 import { createInterface } from "node:readline/promises";
 import { setTimeout as sleep } from "node:timers/promises";
+import { platform } from "./platform/index.ts";
 import { c } from "./ui.ts";
-import { customDataDir, isRunning, mainPids, paths } from "./vivaldi.ts";
+import { customDataDir, getInstall, isRunning, mainPids, paths } from "./vivaldi.ts";
 
 export async function confirm(question: string, assumeYes: boolean): Promise<boolean> {
   if (assumeYes) return true;
@@ -19,33 +19,34 @@ export async function confirm(question: string, assumeYes: boolean): Promise<boo
   return answer === "" || answer === "s" || answer === "sim" || answer === "y";
 }
 
-/** Asks Vivaldi to quit (like ⌘Q) and waits for it to exit. */
-export async function quitVivaldi(timeoutMs = 30_000): Promise<boolean> {
-  if (customDataDir()) {
-    for (const pid of mainPids()) process.kill(pid, "SIGTERM");
-  } else {
-    spawnSync("osascript", ["-e", 'tell application id "com.vivaldi.Vivaldi" to quit']);
-  }
+async function waitUntilClosed(timeoutMs: number): Promise<boolean> {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     if (!isRunning()) {
       await sleep(500); // let it finish flushing files
       return true;
     }
-    await sleep(250);
+    await sleep(500);
   }
   return false;
 }
 
-export function launchVivaldi(): void {
-  if (customDataDir()) {
-    spawn(`${paths.app}/Contents/MacOS/Vivaldi`, [`--user-data-dir=${paths.userData}`, "--no-first-run"], {
-      detached: true,
-      stdio: "ignore",
-    }).unref();
-  } else {
-    spawnSync("open", ["-b", "com.vivaldi.Vivaldi"]);
+/**
+ * Gets Vivaldi closed: asks the OS to quit it where that is safe (macOS), otherwise asks the
+ * user to close it (Windows) and waits.
+ */
+export async function quitVivaldi(): Promise<boolean> {
+  const how = platform.requestQuit(mainPids(), customDataDir());
+  if (how === "manual") {
+    console.log(`\n${c.bold(platform.quitHint)}. Aguardando…`);
+    return waitUntilClosed(180_000);
   }
+  return waitUntilClosed(30_000);
+}
+
+export function launchVivaldi(): void {
+  const install = getInstall();
+  if (install) platform.launch(install, paths.app, paths.userData, customDataDir());
 }
 
 /**

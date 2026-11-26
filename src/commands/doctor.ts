@@ -13,13 +13,14 @@ import {
   getInstall,
   getPref,
   isRunning,
+  paths,
   patchState,
   preferencesFile,
   PREF_CSS_DIR,
   readPreferences,
   signature,
-  VIVALDI_TEAM_ID,
 } from "../lib/vivaldi.ts";
+import { platform } from "../lib/platform/index.ts";
 
 interface Check {
   level: Level;
@@ -36,7 +37,8 @@ export function doctor(): number {
   // --- Vivaldi install ---
   const install = getInstall();
   if (!install) {
-    add("fail", "Vivaldi não encontrado", undefined, "Instale o Vivaldi em /Applications ou defina VH_VIVALDI_APP");
+    add("fail", "Vivaldi não encontrado", paths.app,
+      platform.id === "win" ? "Instale o Vivaldi (vivaldi.com) ou defina VH_VIVALDI_APP com a pasta Application" : "Instale o Vivaldi em /Applications ou defina VH_VIVALDI_APP");
     return report(checks);
   }
   add("ok", `Vivaldi ${install.version} instalado`);
@@ -48,17 +50,24 @@ export function doctor(): number {
 
   // --- Signature / patch ---
   const patch = patchState(install);
-  const sig = signature();
+  const sig = signature(install);
   // On macOS 26 an app whose signed resources were edited is killed at launch, so any
   // modification of the bundle is a failure (tested in docs/plano.md, "Teste do patch").
-  if (sig.teamId !== VIVALDI_TEAM_ID) {
-    add("fail", "Assinatura não é mais da Vivaldi", `Team ID: ${sig.teamId ?? "nenhum"}`,
+  // On Windows only vivaldi.exe is signed: a window.html patch is caught by the marker below.
+  if (!sig.checked) {
+    add("info", "Assinatura não verificada", sig.detail);
+  } else if (!sig.trusted) {
+    add("fail", "Assinatura não é mais da Vivaldi", sig.signer ?? "sem assinatura",
       "Reinstale o Vivaldi a partir de vivaldi.com");
-  } else if (!sig.sealIntact) {
-    add("fail", "App do Vivaldi modificado", patch === "patched" ? "window.html alterado" : sig.error,
-      "Reinstale o Vivaldi a partir de vivaldi.com (no macOS 26 o app modificado não abre)");
+  } else if (!sig.intact) {
+    add("fail", "App do Vivaldi modificado", patch === "patched" ? "window.html alterado" : sig.detail,
+      platform.id === "mac" ? "Reinstale o Vivaldi a partir de vivaldi.com (no macOS 26 o app modificado não abre)" : "Reinstale o Vivaldi a partir de vivaldi.com");
   } else {
-    add("ok", "Assinatura da Vivaldi intacta");
+    add("ok", "Assinatura da Vivaldi intacta", sig.signer);
+  }
+  if (sig.intact && patch === "patched") {
+    add("warn", "window.html alterado por um patch", install.windowHtml,
+      "O vh não usa patch; reinstalar ou atualizar o Vivaldi desfaz");
   }
 
   if (patch === "missing") {
@@ -152,7 +161,10 @@ export function doctor(): number {
 
   // --- Updates / runtime ---
   const auto = autoUpdate();
-  if (auto === false) {
+  if (auto === "unknown") {
+    add("info", "Update automático não verificado nesta plataforma", undefined,
+      "Confira nas Configurações do Vivaldi → Geral");
+  } else if (auto === "off") {
     add("warn", "Update automático desligado", "patches de segurança podem atrasar",
       "Vivaldi → Settings → General → Updates");
   } else {

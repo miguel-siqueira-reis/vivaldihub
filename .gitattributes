@@ -1,0 +1,4 @@
+# Normaliza finais de linha; o launcher sh precisa de LF e o .cmd de CRLF.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary

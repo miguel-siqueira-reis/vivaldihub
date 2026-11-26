@@ -6,6 +6,7 @@
 // commands it cares about and they are merged into the current value.
 
 import { cssOutDir, readBase, type Profile } from "./hub.ts";
+import { platform } from "./platform/index.ts";
 import { storedDefault, validatePrefs, type PrefDefs, type Validation } from "./prefs.ts";
 import { getPref, PREF_CSS_DIR } from "./vivaldi.ts";
 
@@ -33,17 +34,21 @@ export function desiredPrefs(profile: Profile, prefs: Record<string, unknown>, d
     const actions: Actions = { ...(current?.[0] ?? {}) };
     const owners = new Map<string, string>(); // shortcut → command, for conflicts
     for (const [cmd, entry] of Object.entries(actions)) {
-      if (profile.shortcuts[cmd]) continue; // will be replaced
+      const spec = profile.shortcuts[cmd];
+      if (spec && (Array.isArray(spec) || spec[platform.id])) continue; // will be replaced
       for (const key of entry.shortcuts ?? []) owners.set(key.toLowerCase(), cmd);
     }
 
-    for (const [cmd, keys] of Object.entries(profile.shortcuts)) {
+    for (const [cmd, spec] of Object.entries(profile.shortcuts)) {
+      // Either the same keys everywhere, or per platform: { "mac": [...], "win": [...] }.
+      const keys = Array.isArray(spec) ? spec : spec?.[platform.id];
+      if (keys === undefined) continue; // nothing for this platform: keep Vivaldi's shortcut
       if (!(cmd in actions)) {
         shortcutErrors.push(`atalho: comando ${cmd} não existe nesta versão do Vivaldi`);
         continue;
       }
       if (!Array.isArray(keys) || keys.some((k) => typeof k !== "string" || !k)) {
-        shortcutErrors.push(`atalho: ${cmd} precisa ser uma lista de teclas, ex. ["ctrl+1"]`);
+        shortcutErrors.push(`atalho: ${cmd} precisa ser uma lista de teclas, ex. ["ctrl+1"] ou { "mac": [...], "win": [...] }`);
         continue;
       }
       for (const key of keys) {

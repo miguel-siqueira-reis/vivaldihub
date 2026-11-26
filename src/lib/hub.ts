@@ -1,8 +1,8 @@
 // vivaldihub's own files: the repo (profiles, mods) and local state (outside the repo).
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
 import { join, resolve } from "node:path";
+import { platform } from "./platform/index.ts";
 
 export const repoRoot = resolve(import.meta.dirname, "../..");
 
@@ -10,7 +10,7 @@ export const hub = {
   profiles: join(repoRoot, "profiles"),
   mods: join(repoRoot, "mods"),
   base: join(repoRoot, "base"),
-  stateDir: process.env.VH_STATE_DIR ?? join(homedir(), "Library/Application Support/vivaldihub"),
+  stateDir: process.env.VH_STATE_DIR ?? platform.defaultStateDir(),
 };
 
 /** Folder vh generates and points Vivaldi's custom CSS setting at. */
@@ -42,8 +42,9 @@ export interface Profile {
   mods: string[];
   /** Vivaldi prefs (dotted paths) this profile sets. Enums by name, e.g. "left". */
   prefs?: Record<string, unknown>;
-  /** Keyboard shortcuts per Vivaldi command, merged into vivaldi.actions. */
-  shortcuts?: Record<string, string[]>;
+  /** Keyboard shortcuts per Vivaldi command, merged into vivaldi.actions. Same keys on every
+   *  platform, or per platform: { "mac": ["ctrl+1"], "win": ["alt+1"] }. */
+  shortcuts?: Record<string, string[] | Partial<Record<"mac" | "win", string[]>>>;
 }
 
 /** base/base.json: always applied, under every profile. */

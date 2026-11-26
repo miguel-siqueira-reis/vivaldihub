@@ -39,32 +39,77 @@
     ]
   },
   "shortcuts": {
-    "COMMAND_WORKSPACE_SWITCH_1": [
-      "ctrl+1"
-    ],
-    "COMMAND_WORKSPACE_SWITCH_2": [
-      "ctrl+2"
-    ],
-    "COMMAND_WORKSPACE_SWITCH_3": [
-      "ctrl+3"
-    ],
-    "COMMAND_WORKSPACE_SWITCH_4": [
-      "ctrl+4"
-    ],
-    "COMMAND_WORKSPACE_SWITCH_5": [
-      "ctrl+5"
-    ],
-    "COMMAND_WORKSPACE_SWITCH_6": [
-      "ctrl+6"
-    ],
-    "COMMAND_WORKSPACE_SWITCH_7": [
-      "ctrl+7"
-    ],
-    "COMMAND_WORKSPACE_SWITCH_8": [
-      "ctrl+8"
-    ],
-    "COMMAND_WORKSPACE_SWITCH_9": [
-      "ctrl+9"
-    ]
+    "COMMAND_WORKSPACE_SWITCH_1": {
+      "mac": [
+        "ctrl+1"
+      ],
+      "win": [
+        "alt+1"
+      ]
+    },
+    "COMMAND_WORKSPACE_SWITCH_2": {
+      "mac": [
+        "ctrl+2"
+      ],
+      "win": [
+        "alt+2"
+      ]
+    },
+    "COMMAND_WORKSPACE_SWITCH_3": {
+      "mac": [
+        "ctrl+3"
+      ],
+      "win": [
+        "alt+3"
+      ]
+    },
+    "COMMAND_WORKSPACE_SWITCH_4": {
+      "mac": [
+        "ctrl+4"
+      ],
+      "win": [
+        "alt+4"
+      ]
+    },
+    "COMMAND_WORKSPACE_SWITCH_5": {
+      "mac": [
+        "ctrl+5"
+      ],
+      "win": [
+        "alt+5"
+      ]
+    },
+    "COMMAND_WORKSPACE_SWITCH_6": {
+      "mac": [
+        "ctrl+6"
+      ],
+      "win": [
+        "alt+6"
+      ]
+    },
+    "COMMAND_WORKSPACE_SWITCH_7": {
+      "mac": [
+        "ctrl+7"
+      ],
+      "win": [
+        "alt+7"
+      ]
+    },
+    "COMMAND_WORKSPACE_SWITCH_8": {
+      "mac": [
+        "ctrl+8"
+      ],
+      "win": [
+        "alt+8"
+      ]
+    },
+    "COMMAND_WORKSPACE_SWITCH_9": {
+      "mac": [
+        "ctrl+9"
+      ],
+      "win": [
+        "alt+9"
+      ]
+    }
   }
 }

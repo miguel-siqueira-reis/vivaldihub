@@ -2,11 +2,35 @@
 
 ## Instalar
 
-Requer Node 23.6+ (executa TypeScript direto). Sem dependências.
+Funciona no **macOS** e no **Windows**. Requer Node 23.6+ (executa TypeScript direto). Sem dependências.
+
+**macOS** — coloque o `vh` no PATH (troque `<repo>` pela pasta do repositório):
 
 ```bash
-ln -s /Users/miguelsiqueirareis/dev/projects/vivaldihub/bin/vh /opt/homebrew/bin/vh
+ln -s <repo>/bin/vh /opt/homebrew/bin/vh
 ```
+
+**Windows** — em PowerShell:
+
+```powershell
+winget install OpenJS.NodeJS          # se ainda não tiver o Node
+git clone <url-do-repo> $HOME\vivaldihub
+[Environment]::SetEnvironmentVariable("Path", $env:Path + ";$HOME\vivaldihub\bin", "User")
+```
+
+Abra um terminal novo e rode `vh doctor`. O `bin\vh.cmd` chama o Node.
+
+### Diferenças no Windows
+
+- **Fechar o Vivaldi:** quando uma mudança precisa do Vivaldi fechado, o `vh` pede para você
+  fechar pelo menu (**Vivaldi → Sair**) e espera. Fechar à força pode fazer o Vivaldi esquecer
+  janelas da sessão; no Mac o `vh` fecha sozinho com segurança (⌘Q).
+- **Trocar de workspace:** `Alt+1–9` (no Mac é `⌃1–9`). No Windows o `Ctrl` faz o papel do
+  `⌘`, e `Ctrl+1–9` já troca de aba.
+- **Assinatura:** o `doctor` confere a assinatura Authenticode do `vivaldi.exe` via PowerShell.
+- **Update automático:** ainda não é verificado no Windows; confira nas Configurações do Vivaldi.
+- O visual foi ajustado no Mac; no Windows a barra de cima tem os botões da janela à direita
+  e pode precisar de ajuste fino.
 
 ## Dia a dia
 
@@ -33,8 +57,9 @@ ln -s /Users/miguelsiqueirareis/dev/projects/vivaldihub/bin/vh /opt/homebrew/bin
 | O quê | Onde |
 |---|---|
 | Perfis, mods, base (versionado) | este repositório |
-| CSS gerado (o Vivaldi lê daqui) | `~/Library/Application Support/vivaldihub/css/vivaldihub.css` |
-| Estado e backups | `~/Library/Application Support/vivaldihub/` |
+| CSS gerado (o Vivaldi lê daqui) | macOS: `~/Library/Application Support/vivaldihub/css/` · Windows: `%LOCALAPPDATA%\vivaldihub\css\` |
+| Estado e backups | macOS: `~/Library/Application Support/vivaldihub/` · Windows: `%LOCALAPPDATA%\vivaldihub\` |
+| Vivaldi (lido, nunca alterado) | macOS: `/Applications/Vivaldi.app` · Windows: `%LOCALAPPDATA%\Vivaldi\Application` (ou Arquivos de Programas) |
 
 Nunca edite o CSS gerado: ele é sobrescrito a cada `apply`, e o `doctor` avisa se ele mudar.
 
@@ -81,9 +106,11 @@ O CSS é montado nesta ordem: `base` → variáveis do perfil → mods do perfil
 
 - O nome do comando é o do Vivaldi (lista em `vivaldi.actions` no Preferences). No Mac, `ctrl`
   é ⌃ e `meta` é ⌘.
+- Teclas diferentes por sistema: `"COMMAND_X": { "mac": ["ctrl+1"], "win": ["alt+1"] }`. Se faltar
+  o sistema, o atalho do Vivaldi fica como está.
 - O `vh` muda **só** os comandos listados; os outros atalhos ficam como estão.
 - Se a tecla já for usada por outro comando, ou o comando não existir, nada é alterado.
-- O perfil `arc` usa `⌃1–9` para trocar de workspace, como no Arc.
+- O perfil `arc` usa `⌃1–9` (Mac) e `Alt+1–9` (Windows) para trocar de workspace.
 
 ## Criar um mod CSS
 

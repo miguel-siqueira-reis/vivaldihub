@@ -43,7 +43,7 @@ export function status(): number {
     ["Perfil", profile],
     ["CSS", css],
     ["App", patch === "pristine" ? "original" : patch === "patched" ? c.red("window.html alterado (rode vh doctor)") : c.red("window.html não encontrado")],
-    ["Update auto", auto === undefined ? c.dim("padrão") : auto ? "ligado" : "desligado"],
+    ["Update auto", auto === "unknown" ? c.dim("não verificado") : auto === "on" ? "ligado" : "desligado"],
   ]);
   return 0;
 }

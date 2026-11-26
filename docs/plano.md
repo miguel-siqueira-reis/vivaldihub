@@ -133,3 +133,4 @@ Regra: **toda aba fixada ou dentro de uma pilha é permanente**. O resto é temp
    perfil `arc` (CSS + prefs, visual conferido na 8.3).
 2. **Comportamento:** extensão companheira + auto-arquivar, `test`, watcher no launchd.
 3. **Refino:** atalhos, `bench`, `harden` (políticas), binário com Bun.
+4. **Windows** ✅ (código): camada `src/lib/platform/` (mac/win); falta testar num Windows de verdade.

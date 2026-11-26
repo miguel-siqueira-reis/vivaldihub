@@ -1,12 +1,10 @@
-// Read-only access to the Vivaldi install and user data on macOS.
+// Read-only access to the Vivaldi install and user data. OS-specific parts live in ./platform.
 
-import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { homedir } from "node:os";
 import { join } from "node:path";
+import { platform, type AutoUpdate, type Install, type Signature } from "./platform/index.ts";
 
-/** Vivaldi Technologies AS. Sparkle refuses updates if the installed app's team changes. */
-export const VIVALDI_TEAM_ID = "4XF3XNRN6Y";
+export type { Install, Signature };
 
 /**
  * Marker of a window.html patch. vh does not patch the app (macOS 26 kills a modified
@@ -15,37 +13,14 @@ export const VIVALDI_TEAM_ID = "4XF3XNRN6Y";
 export const PATCH_MARKER = "<!-- vivaldihub:patch -->";
 
 export const paths = {
-  app: process.env.VH_VIVALDI_APP ?? "/Applications/Vivaldi.app",
-  userData: process.env.VH_VIVALDI_DATA ?? join(homedir(), "Library/Application Support/Vivaldi"),
+  app: process.env.VH_VIVALDI_APP ?? platform.defaultApp(),
+  userData: process.env.VH_VIVALDI_DATA ?? platform.defaultUserData(),
   profile: process.env.VH_VIVALDI_PROFILE ?? "Default",
 };
 
 export const preferencesFile = () => join(paths.userData, paths.profile, "Preferences");
 
-export interface Install {
-  version: string;
-  resourcesDir: string;
-  windowHtml: string;
-}
-
-function plistValue(file: string, key: string): string | undefined {
-  const r = spawnSync("plutil", ["-extract", key, "raw", "-o", "-", file], { encoding: "utf8" });
-  return r.status === 0 ? r.stdout.trim() : undefined;
-}
-
-export function getInstall(): Install | null {
-  const plist = join(paths.app, "Contents/Info.plist");
-  if (!existsSync(plist)) return null;
-  const version = plistValue(plist, "CFBundleShortVersionString");
-  if (!version) return null;
-  const resourcesDir = join(
-    paths.app,
-    "Contents/Frameworks/Vivaldi Framework.framework/Versions",
-    version,
-    "Resources/vivaldi",
-  );
-  return { version, resourcesDir, windowHtml: join(resourcesDir, "window.html") };
-}
+export const getInstall = (): Install | null => platform.install(paths.app);
 
 /** Chromium version Vivaldi last ran with (written by Vivaldi itself). */
 export function chromiumVersion(): string | undefined {
@@ -60,32 +35,12 @@ export function chromiumVersion(): string | undefined {
 export const customDataDir = () => process.env.VH_VIVALDI_DATA !== undefined;
 
 /** PIDs of the main Vivaldi process using our data dir (helpers excluded). */
-export function mainPids(): number[] {
-  const args = customDataDir()
-    ? ["-f", `MacOS/Vivaldi .*--user-data-dir=${paths.userData.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`]
-    : ["-x", "Vivaldi"];
-  const r = spawnSync("pgrep", args, { encoding: "utf8" });
-  return r.stdout.split("\n").filter(Boolean).map(Number);
-}
+export const mainPids = (): number[] => platform.mainPids(paths.userData, customDataDir());
 
 export const isRunning = () => mainPids().length > 0;
 
-export interface Signature {
-  teamId?: string;
-  /** false when any file in the bundle no longer matches the signature (e.g. after patching). */
-  sealIntact: boolean;
-  error?: string;
-}
-
-export function signature(): Signature {
-  const info = spawnSync("codesign", ["-dv", paths.app], { encoding: "utf8" });
-  const teamId = /TeamIdentifier=(\S+)/.exec(info.stderr)?.[1];
-  const verify = spawnSync("codesign", ["--verify", "--deep", "--strict", paths.app], { encoding: "utf8" });
-  return {
-    teamId,
-    sealIntact: verify.status === 0,
-    error: verify.status === 0 ? undefined : verify.stderr.trim().split("\n")[0],
-  };
+export function signature(install: Install): Signature {
+  return platform.signature(paths.app, install);
 }
 
 export type PatchState = "patched" | "pristine" | "missing";
@@ -134,7 +89,7 @@ export function findExtensionByPath(folder: string): InstalledExtension | null {
     return null;
   }
   for (const [id, ext] of Object.entries(settings)) {
-    if (ext.path !== folder) continue;
+    if (typeof ext.path !== "string" || !platform.samePath(ext.path, folder)) continue;
     const reasons = ext.disable_reasons;
     const enabled = reasons === undefined || reasons === 0 || (Array.isArray(reasons) && reasons.length === 0);
     const version = (ext.manifest as { version?: string } | undefined)?.version;
@@ -143,15 +98,4 @@ export function findExtensionByPath(folder: string): InstalledExtension | null {
   return null;
 }
 
-/** Sparkle's "install updates automatically" flag; undefined when never set. */
-export function autoUpdate(): boolean | undefined {
-  try {
-    const out = execFileSync("defaults", ["read", "com.vivaldi.Vivaldi", "SUAutomaticallyUpdate"], {
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    });
-    return out.trim() === "1";
-  } catch {
-    return undefined;
-  }
-}
+export const autoUpdate = (): AutoUpdate => platform.autoUpdate();

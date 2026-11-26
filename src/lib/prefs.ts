@@ -4,6 +4,7 @@
 
 import { readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { platform } from "./platform/index.ts";
 import { getPref, preferencesFile, type Install } from "./vivaldi.ts";
 
 export interface PrefDef {
@@ -101,9 +102,7 @@ export function diffPrefs(prefs: Record<string, unknown>, resolved: Resolved[], 
 }
 
 /** Some prefs have per-platform defaults (e.g. close_button_left is true only on macOS). */
-const platformKey = ({ darwin: "default_mac", win32: "default_win", linux: "default_linux" } as Record<string, string>)[
-  process.platform
-];
+const platformKey = platform.prefsDefaultKey;
 
 export function storedDefault(def: PrefDef | undefined): unknown {
   if (!def) return undefined;
