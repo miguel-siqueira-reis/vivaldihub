@@ -1,0 +1,47 @@
+/* Variáveis do perfil arc. Os mods só usam estas variáveis, nunca valores fixos.
+   As cores derivam do tema do Vivaldi (--colorFg, --colorBgDark…), então trocar de tema funciona. */
+#browser {
+  /* Formas */
+  --vh-radius: 10px;
+  --vh-gap: 6px;
+  --vh-shadow: 0 0 0 1px var(--colorBorder), 0 2px 8px rgb(0 0 0 / 0.12);
+  --vh-frame-bg: var(--colorBgDark);
+
+  /* Barra de cima */
+  --vh-addressbar-width: 760px;
+  --vh-addressbar-height: 30px;
+  --vh-field-bg: color-mix(in srgb, var(--colorFg) 9%, transparent);
+
+  /* Painéis do auto-hide (vidro) */
+  --vh-glass-bg: color-mix(in srgb, var(--colorBgDark) 68%, transparent);
+  --vh-glass-blur: blur(24px) saturate(1.6);
+  --vh-glass-border: color-mix(in srgb, var(--colorFg) 12%, transparent);
+  --vh-glass-shadow: 0 10px 36px rgb(0 0 0 / 0.38);
+
+  /* Barra lateral: degradê azul escuro → roxo, translúcido sobre o vidro */
+  --vh-sidebar-top: #1f2a5c;
+  --vh-sidebar-bottom: #3a2463;
+  --vh-sidebar-alpha: 80%;
+  --vh-sidebar-bg: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--vh-sidebar-top) var(--vh-sidebar-alpha), transparent),
+    color-mix(in srgb, var(--vh-sidebar-bottom) var(--vh-sidebar-alpha), transparent)
+  );
+
+  /* Abas */
+  --vh-tab-font-size: 13px;
+  --vh-tab-icon-scale: 1.1;
+  --vh-tab-icon-gap: 10px;
+  --vh-tab-padding-x: 10px;
+  --vh-pin-bg: rgb(0 0 0 / 0.28);
+  --vh-tab-hover-bg: color-mix(in srgb, var(--colorFg) 7%, transparent);
+  --vh-tab-active-bg: color-mix(in srgb, var(--colorFg) 15%, transparent);
+
+  /* Pastas salvas (pilhas) */
+  --vh-folder-accent: #8b7cf6;
+  --vh-folder-bg: color-mix(in srgb, var(--vh-folder-accent) 14%, transparent);
+  --vh-folder-border: color-mix(in srgb, var(--vh-folder-accent) 45%, transparent);
+  --vh-folder-fg: color-mix(in srgb, var(--vh-folder-accent) 45%, var(--colorFg));
+  --vh-folder-active-bg: color-mix(in srgb, var(--vh-folder-accent) 24%, transparent);
+  --vh-folder-indent: 4px;
+}

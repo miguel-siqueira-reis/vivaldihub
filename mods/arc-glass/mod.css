@@ -1,0 +1,23 @@
+/* Painéis do auto-hide como vidro: fundo translúcido com desfoque do que está atrás.
+   O blur só custa enquanto o painel está aberto.
+   Prefixo #app: temas com "barra de abas transparente" pintam o painel com uma regra
+   mais específica (#browser.auto-hide.transparent-tabbar.color-behind-tabs-off …). */
+#app #browser.auto-hide .auto-hide-wrapper {
+  background: var(--vh-glass-bg);
+  backdrop-filter: var(--vh-glass-blur);
+  border-radius: calc(var(--vh-radius) + 2px);
+  box-shadow: 0 0 0 1px var(--vh-glass-border), var(--vh-glass-shadow);
+}
+
+/* O conteúdo do painel fica transparente para o vidro aparecer. */
+#app #browser.auto-hide .auto-hide-wrapper #tabs-tabbar-container,
+#app #browser.auto-hide .auto-hide-wrapper .mainbar,
+#app #browser.auto-hide .auto-hide-wrapper #titlebar {
+  background: transparent;
+  border-color: transparent;
+}
+
+/* Texto e ícones com a cor normal do tema (não a do acento, que era o vermelho sólido). */
+#app #browser.auto-hide .auto-hide-wrapper .mainbar {
+  color: var(--colorFg);
+}

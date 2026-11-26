@@ -1,0 +1,12 @@
+{
+  "name": "vivaldihub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Customizações, mods e ferramentas para o Vivaldi",
+  "type": "module",
+  "bin": { "vh": "bin/vh" },
+  "engines": { "node": ">=23.6" },
+  "scripts": {
+    "vh": "node src/cli.ts"
+  }
+}

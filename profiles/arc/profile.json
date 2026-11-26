@@ -1,0 +1,70 @@
+{
+  "name": "arc",
+  "description": "Visual e fluxo parecidos com o Arc",
+  "variables": "variables.css",
+  "mods": [
+    "arc-frame",
+    "arc-sidebar",
+    "arc-folders",
+    "arc-glass",
+    "mac-toolbar"
+  ],
+  "prefs": {
+    "vivaldi.tabs.bar.position": "left",
+    "vivaldi.address_bar.position": "top",
+    "vivaldi.panels.position": "right",
+    "vivaldi.status_bar.display": "off",
+    "vivaldi.tabs.stacking.mode": "accordion",
+    "vivaldi.tabs.close_button_left": false,
+    "vivaldi.auto_hide.enabled": true,
+    "vivaldi.auto_hide.tab_bar": true,
+    "vivaldi.auto_hide.address_bar": true,
+    "vivaldi.auto_hide.panel": true,
+    "vivaldi.auto_hide.bookmarks_bar": true,
+    "vivaldi.auto_hide.show_introduction": false,
+    "vivaldi.biscuit.auto_hide_close_delay": 400,
+    "vivaldi.biscuit.auto_hide_inactive_delay": 800,
+    "vivaldi.toolbars.navigation": [
+      "PanelToggle",
+      "Back",
+      "Forward",
+      "Reload",
+      "FlexibleSpacer",
+      "AddressField",
+      "FlexibleSpacer",
+      "Extensions",
+      "VPNButton",
+      "UpdateButton",
+      "AccountButton"
+    ]
+  },
+  "shortcuts": {
+    "COMMAND_WORKSPACE_SWITCH_1": [
+      "ctrl+1"
+    ],
+    "COMMAND_WORKSPACE_SWITCH_2": [
+      "ctrl+2"
+    ],
+    "COMMAND_WORKSPACE_SWITCH_3": [
+      "ctrl+3"
+    ],
+    "COMMAND_WORKSPACE_SWITCH_4": [
+      "ctrl+4"
+    ],
+    "COMMAND_WORKSPACE_SWITCH_5": [
+      "ctrl+5"
+    ],
+    "COMMAND_WORKSPACE_SWITCH_6": [
+      "ctrl+6"
+    ],
+    "COMMAND_WORKSPACE_SWITCH_7": [
+      "ctrl+7"
+    ],
+    "COMMAND_WORKSPACE_SWITCH_8": [
+      "ctrl+8"
+    ],
+    "COMMAND_WORKSPACE_SWITCH_9": [
+      "ctrl+9"
+    ]
+  }
+}

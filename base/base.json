@@ -1,0 +1,11 @@
+{
+  "$comment": "Camada fixa, aplicada sob qualquer perfil: performance e privacidade.",
+  "css": [],
+  "prefs": {
+    "vivaldi.features.mail": false,
+    "vivaldi.features.calendar": false,
+    "vivaldi.features.feeds": false,
+    "vivaldi.privacy.block_pings.enabled": true,
+    "vivaldi.privacy.adverse_ad_block.enabled": true
+  }
+}

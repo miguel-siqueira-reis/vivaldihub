@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "vivaldihub",
+  "version": "0.2.0",
+  "description": "Abas no modelo do Arc: favoritos, pastas salvas e temporárias que se arquivam sozinhas.",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage",
+    "alarms",
+    "favicon"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "vivaldihub: arquivo de abas",
+    "default_popup": "archive.html?popup=1"
+  },
+  "commands": {
+    "clear-temporary": {
+      "suggested_key": {
+        "default": "Alt+Shift+K"
+      },
+      "description": "Clear: arquivar as abas temporárias da janela"
+    },
+    "save-tab": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Salvar a aba atual na pasta usada por último"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/search*",
+        "https://www.google.com.br/search*"
+      ],
+      "js": [
+        "content/google-title.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

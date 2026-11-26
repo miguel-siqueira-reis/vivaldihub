@@ -1,0 +1,61 @@
+/* Barra lateral: mesma cor da moldura, sem bordas. */
+#browser.tabs-left #tabs-tabbar-container {
+  background: var(--vh-frame-bg);
+  border: 0;
+}
+
+/* Abas arredondadas e discretas, como no Arc: a ativa ganha um realce translúcido
+   em vez do bloco sólido na cor do acento. */
+#browser.tabs-left #tabs-tabbar-container .tab {
+  border-radius: calc(var(--vh-radius) - 2px);
+  transition: background-color 120ms ease;
+}
+
+#browser.tabs-left #tabs-tabbar-container .tab:not(.active) {
+  background: transparent;
+}
+
+#browser.tabs-left #tabs-tabbar-container .tab:not(.active):hover {
+  background: var(--vh-tab-hover-bg);
+}
+
+#browser.tabs-left #tabs-tabbar-container .tab.active {
+  background: var(--vh-tab-active-bg);
+  color: var(--colorFg);
+  box-shadow: inset 0 0 0 1px var(--vh-glass-border), 0 1px 2px rgb(0 0 0 / 0.25);
+}
+
+/* Texto e ícones um pouco maiores. O ícone usa scale para não mudar o tamanho da aba
+   (o Vivaldi posiciona as abas por JS). */
+#browser.tabs-left #tabs-tabbar-container .tab .title {
+  font-size: var(--vh-tab-font-size);
+  padding-left: var(--vh-tab-icon-gap);
+}
+
+/* Um pouco mais de respiro na lateral da aba, como no Arc (fixadas ficam centralizadas). */
+#browser.tabs-left #tabs-tabbar-container .tab:not(.pinned) .tab-header {
+  padding-left: var(--vh-tab-padding-x);
+}
+
+#browser.tabs-left #tabs-tabbar-container .tab .favicon {
+  transform: scale(var(--vh-tab-icon-scale));
+}
+
+/* Abas fixadas: bloco arredondado um pouco mais escuro que a barra, para se destacarem. */
+#browser.tabs-left #tabs-tabbar-container .tab.pinned {
+  background: var(--vh-pin-bg);
+  border-radius: var(--vh-radius);
+}
+
+#browser.tabs-left #tabs-tabbar-container .tab.pinned:hover {
+  background: color-mix(in srgb, var(--vh-pin-bg), var(--colorFg) 8%);
+}
+
+#browser.tabs-left #tabs-tabbar-container .tab.pinned.active {
+  background: var(--vh-tab-active-bg);
+}
+
+/* Painel do auto-hide da barra lateral com o degradê azul → roxo (#app: ver arc-glass). */
+#app #browser.auto-hide .auto-hide-wrapper.left {
+  background: var(--vh-sidebar-bg);
+}

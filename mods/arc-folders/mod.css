@@ -1,0 +1,64 @@
+/* Pastas salvas = pilhas em modo acordeão. O Vivaldi desenha a moldura da pasta aberta com um
+   SVG (svg.svg-tab-stack > rect.stack-frame) que cobre as abas e a seta. Esse retângulo vira o
+   "cartão" da pasta: fundo com cor própria, borda fina e cantos arredondados. */
+#app #browser.tabs-left .svg-tab-stack {
+  z-index: -1; /* atrás das abas, para não escurecer o texto */
+}
+
+#app #browser.tabs-left .svg-tab-stack .stack-frame {
+  fill: var(--vh-folder-bg);
+  stroke: var(--vh-folder-border);
+  stroke-width: 2px; /* metade fica fora do SVG: 1px visível */
+  rx: var(--vh-radius);
+  ry: var(--vh-radius);
+}
+
+/* Abas dentro da pasta: sem caixa própria, um pouco recuadas, como no Arc. */
+#app #browser.tabs-left #tabs-tabbar-container .tab.tab-in-accordion {
+  background: transparent;
+  box-shadow: none;
+}
+
+#app #browser.tabs-left #tabs-tabbar-container .tab.tab-in-accordion .tab-header {
+  padding-left: calc(var(--vh-tab-padding-x) + var(--vh-folder-indent));
+}
+
+#app #browser.tabs-left #tabs-tabbar-container .tab.tab-in-accordion:hover {
+  background: var(--vh-tab-hover-bg);
+}
+
+#app #browser.tabs-left #tabs-tabbar-container .tab.tab-in-accordion.active {
+  background: var(--vh-folder-active-bg);
+}
+
+/* Pasta fechada: ícone de pasta e nome em destaque. */
+#app #browser.tabs-left #tabs-tabbar-container .tab.tab-accordion {
+  background: transparent;
+  box-shadow: none;
+}
+
+#app #browser.tabs-left #tabs-tabbar-container .tab.tab-accordion .favicon {
+  display: none;
+}
+
+#app #browser.tabs-left #tabs-tabbar-container .tab.tab-accordion .tab-header::before {
+  content: "";
+  flex: 0 0 18px;
+  height: 18px;
+  background: var(--vh-folder-fg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 6.5A2.5 2.5 0 0 1 5.5 4h3.6c.66 0 1.3.26 1.77.73L12.4 6.3H18.5A2.5 2.5 0 0 1 21 8.8v8.7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 6.5A2.5 2.5 0 0 1 5.5 4h3.6c.66 0 1.3.26 1.77.73L12.4 6.3H18.5A2.5 2.5 0 0 1 21 8.8v8.7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+#app #browser.tabs-left #tabs-tabbar-container .tab.tab-accordion .title {
+  font-weight: 600;
+  color: var(--vh-folder-fg);
+}
+
+/* Seta de abrir/fechar: discreta, sem o bloco na cor do acento. */
+#app #browser.tabs-left .accordion-toggle-arrow,
+#app #browser.tabs-left .accordion-toggle-arrow.closed.active {
+  background: transparent;
+  color: var(--vh-folder-fg);
+  opacity: 0.7;
+}

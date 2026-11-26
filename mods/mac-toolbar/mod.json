@@ -1,0 +1,7 @@
+{
+  "name": "mac-toolbar",
+  "type": "css",
+  "description": "Campo de endereço centralizado com largura limitada, como no Safari (os botões ficam nas laterais via vivaldi.toolbars.navigation)",
+  "testedOn": ["8.3"],
+  "selectors": [".toolbar-mainbar", ".UrlBar-AddressField", ".toolbar-spacer-flexible"]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "arc-folders",
+  "type": "css",
+  "description": "Pastas salvas (pilhas em acordeão) como cartão com cor própria, separadas das abas temporárias",
+  "testedOn": ["8.3"],
+  "selectors": [".svg-tab-stack", ".stack-frame", ".tab-in-accordion", ".tab-accordion", ".accordion-toggle-arrow"]
+}

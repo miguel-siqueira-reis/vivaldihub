@@ -1,0 +1,7 @@
+{
+  "name": "arc-glass",
+  "type": "css",
+  "description": "Painéis do auto-hide (barra lateral e barra de cima) como vidro translúcido flutuante",
+  "testedOn": ["8.3"],
+  "selectors": ["#browser.auto-hide", ".auto-hide-wrapper", "#tabs-tabbar-container", ".mainbar", "#titlebar"]
+}

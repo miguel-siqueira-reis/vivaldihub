@@ -1,0 +1,7 @@
+{
+  "name": "arc-sidebar",
+  "type": "css",
+  "description": "Barra lateral: degradê azul→roxo, abas discretas, fixadas em blocos, texto e ícones um pouco maiores",
+  "testedOn": ["8.3"],
+  "selectors": ["#browser.tabs-left", "#tabs-tabbar-container", ".tab", ".tab.active", ".tab.pinned", ".tab .title", ".tab .favicon", ".auto-hide-wrapper.left"]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "arc-frame",
+  "type": "css",
+  "description": "Página flutuante com cantos arredondados e margem, como no Arc",
+  "testedOn": ["8.3"],
+  "selectors": ["#webview-container", ".webpageview", "#browser.fullscreen"]
+}

@@ -1,0 +1,18 @@
+/* Página flutuante: margem em volta e cantos arredondados. */
+#webview-container {
+  background: var(--vh-frame-bg);
+}
+
+#webview-container .webpageview {
+  inset: var(--vh-gap);
+  border-radius: var(--vh-radius);
+  overflow: hidden;
+  box-shadow: var(--vh-shadow);
+}
+
+/* Tela cheia (vídeo, apresentação): sem moldura. */
+#browser.fullscreen #webview-container .webpageview {
+  inset: 0;
+  border-radius: 0;
+  box-shadow: none;
+}

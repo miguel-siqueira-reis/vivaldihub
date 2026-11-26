@@ -1,0 +1,16 @@
+/* Campo de endereço no meio, com largura limitada. Os dois FlexibleSpacer em volta dele
+   (definidos no perfil) dividem o espaço que sobra, então ele fica centralizado. */
+.toolbar-mainbar .UrlBar-AddressField {
+  flex: 0 1 var(--vh-addressbar-width);
+  min-width: 240px;
+  height: var(--vh-addressbar-height);
+  align-self: center;
+  border-radius: var(--vh-radius);
+}
+
+/* Fora de foco: preenchimento translúcido, sem contorno. Em foco, o Vivaldi mostra o anel
+   de destaque padrão. */
+#browser .toolbar-mainbar .UrlBar-AddressField:not(:focus-within) {
+  background-color: var(--vh-field-bg);
+  border-color: transparent;
+}

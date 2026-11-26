@@ -1,0 +1,5 @@
+#!/bin/sh
+# vivaldihub CLI. Usa Node 23.6+ (executa .ts direto); VH_RUNTIME=bun para usar Bun.
+SELF="$(realpath "$0")"
+ROOT="$(dirname "$(dirname "$SELF")")"
+exec "${VH_RUNTIME:-node}" "$ROOT/src/cli.ts" "$@"

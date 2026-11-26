@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arquivo de abas</title>
+  <link rel="stylesheet" href="archive.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Arquivo de abas</h1>
+      <div class="actions">
+        <button id="clear" type="button" title="Arquiva agora as abas temporárias desta janela">Clear agora</button>
+        <a id="open-page" class="popup-only" href="archive.html" target="_blank" title="Abrir o arquivo numa aba">↗</a>
+      </div>
+    </header>
+
+    <p id="kinds" class="kinds"></p>
+    <input id="search" type="search" placeholder="Buscar por título ou endereço…" autocomplete="off" autofocus>
+    <p id="summary" class="muted"></p>
+    <ul id="list"></ul>
+    <p id="empty" class="muted" hidden>Nada arquivado ainda.</p>
+
+    <details id="settings">
+      <summary>Configurações</summary>
+      <form id="settings-form">
+        <label><input type="checkbox" name="enabled"> Arquivar abas temporárias automaticamente</label>
+        <label>Arquivar depois de <input type="number" name="archiveAfterHours" min="1" max="720" step="1"> horas sem uso</label>
+        <label>Hibernar depois de <input type="number" name="hibernateAfterMinutes" min="0" max="1440" step="5"> minutos sem uso <span class="muted">(0 = desligado)</span></label>
+        <label>Guardar até <input type="number" name="archiveLimit" min="50" max="5000" step="50"> abas no arquivo</label>
+        <p class="muted">Nunca são arquivadas: abas fixadas, abas dentro de pastas (pilhas), a aba ativa e abas tocando áudio.</p>
+        <p id="saved" class="muted" hidden>Salvo.</p>
+      </form>
+      <button id="wipe" type="button" class="danger">Apagar todo o arquivo</button>
+    </details>
+  </main>
+  <script type="module" src="archive.js"></script>
+</body>
+</html>
