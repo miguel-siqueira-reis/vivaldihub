@@ -124,8 +124,7 @@ Regra: **toda aba fixada ou dentro de uma pilha é permanente**. O resto é temp
 - **Ordem**: abas novas vão para baixo das pastas salvas.
 - **Salvar aba**: atalho que move a aba para a pasta da workspace (se a API permitir).
 - **Backup das pastas** em favoritos (`vivaldihub/<workspace>/<pasta>`), para não depender da sessão.
-- **Títulos do Google**: buscas viram `🔍 termo`.
-- Permissões mínimas: `tabs`, `storage`, `alarms`, `bookmarks`; host só para buscas do Google.
+- Permissões mínimas: `tabs`, `tabGroups`, `storage`, `alarms`, `favicon`; nenhum acesso a sites.
 
 ## Fases
 

@@ -148,7 +148,7 @@ export function doctor(): number {
   const repoVersion = (JSON.parse(readFileSync(join(extDir, "manifest.json"), "utf8")) as { version: string }).version;
   const ext = findExtensionByPath(extDir);
   if (!ext) {
-    add("info", "Extensão companheira não instalada", "auto-arquivar, Clear e títulos do Google",
+    add("info", "Extensão companheira não instalada", "auto-arquivar, Clear e arquivo de abas",
       `vivaldi://extensions → Modo do desenvolvedor → Carregar sem compactação → ${extDir}`);
   } else if (!ext.enabled) {
     add("warn", "Extensão companheira desativada", undefined, "Ative em vivaldi://extensions");

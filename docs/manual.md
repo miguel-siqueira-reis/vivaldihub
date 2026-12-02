@@ -168,7 +168,6 @@ O `doctor` avisa quando a versão carregada é diferente da do repositório.
   No topo aparece como a extensão classifica suas abas agora; confira antes de confiar nela.
 - **Clear** (`⌥⇧K` ou botão no arquivo): arquiva na hora as temporárias da janela.
 - **Salvar aba** (`⌥⇧S`): move a aba atual para a pasta usada por último.
-- **Buscas do Google** aparecem como `🔍 termo`.
 - Configurações (tempo, hibernação, limite) ficam no fim da página do arquivo.
 - Os atalhos podem ser trocados em `vivaldi://extensions/shortcuts`.
 

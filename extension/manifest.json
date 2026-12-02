@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "vivaldihub",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Abas no modelo do Arc: favoritos, pastas salvas e temporárias que se arquivam sozinhas.",
   "minimum_chrome_version": "120",
   "permissions": [
@@ -32,17 +32,5 @@
       },
       "description": "Salvar a aba atual na pasta usada por último"
     }
-  },
-  "content_scripts": [
-    {
-      "matches": [
-        "https://www.google.com/search*",
-        "https://www.google.com.br/search*"
-      ],
-      "js": [
-        "content/google-title.js"
-      ],
-      "run_at": "document_idle"
-    }
-  ]
+  }
 }
